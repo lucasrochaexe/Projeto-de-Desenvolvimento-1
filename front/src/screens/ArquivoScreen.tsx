@@ -10,6 +10,7 @@ import {
     excluirTarefa,
     restaurarTarefa,
 } from '../services/api';
+import {Text} from 'react-native';
 
 type ArquivoScreenProps = {
     onBack: () => void;
@@ -43,6 +44,7 @@ export function ArquivoScreen({
                         ? new Date(tarefa.prazoFim).toLocaleDateString('pt-BR')
                         : '',
                     obs: tarefa.descricao || '',
+                    dicas: tarefa.dicas || null,
                     prioridade:
                         tarefa.prioridade === 'ALTA'
                             ? 'urgente'
@@ -73,8 +75,12 @@ export function ArquivoScreen({
         try {
             await restaurarTarefa(token, agendaSelecionada.id);
 
+            setAgendas((agendasAtuais) =>
+                agendasAtuais.filter(
+                    (agenda) => agenda.id !== agendaSelecionada.id
+                )
+            );
             setAgendaSelecionada(null);
-            await carregarAgendas();
 
             Alert.alert('Sucesso', 'Agenda restaurada.');
         } catch {
@@ -124,9 +130,13 @@ export function ArquivoScreen({
                 onBack={onBack}
                 title="Arquivo"
             />
+            
+        <Text style={{ textAlign: 'center', marginBottom: 16, marginTop: 16, color: '#858383' }}>Lista de tarefas arquivadas</Text>
 
             <AgendaList
                 agendas={agendas}
+                compact
+                status="arquivo"
                 onDetails={(agenda) => {
                     setAgendaSelecionada(agenda);
                 }}

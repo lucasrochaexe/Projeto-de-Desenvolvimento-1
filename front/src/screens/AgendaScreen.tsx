@@ -12,10 +12,12 @@ import {
     criarTarefa,
     excluirTarefa,
 } from '../services/api';
+import {Text} from 'react-native';
 
 type AgendaScreenProps = {
   onBack: () => void;
   token: string | null;
+  initialAgendaId?: string | null;
 };
 
 function converterPrioridade(
@@ -43,7 +45,7 @@ function converterParaISO(data: string): string | null {
   return dataConvertida.toISOString();
 }
 
-export function AgendaScreen({ onBack, token }: AgendaScreenProps) {
+export function AgendaScreen({ onBack, token, initialAgendaId }: AgendaScreenProps) {
   const [agendaSelecionada, setAgendaSelecionada] = useState<AgendaItem | null>(null);
   const [showForm, setShowForm] = useState(false);
   const [agendas, setAgendas] = useState<AgendaItem[]>([]);
@@ -67,6 +69,7 @@ export function AgendaScreen({ onBack, token }: AgendaScreenProps) {
             ? new Date(tarefa.prazoFim).toLocaleDateString('pt-BR')
             : '',
           obs: tarefa.descricao || '',
+          dicas: tarefa.dicas || null,
           prioridade:
             tarefa.prioridade === 'ALTA'
               ? 'urgente'
@@ -76,13 +79,23 @@ export function AgendaScreen({ onBack, token }: AgendaScreenProps) {
         }));
 
         setAgendas(agendasDoBanco);
+
+        if (initialAgendaId) {
+          const agendaInicial = agendasDoBanco.find(
+            (agenda) => agenda.id === initialAgendaId
+          );
+
+          if (agendaInicial) {
+            setAgendaSelecionada(agendaInicial);
+          }
+        }
       } catch {
         Alert.alert('Erro', 'Não foi possível carregar suas tarefas.');
       }
     }
 
     carregarAgendas();
-  }, [token]);
+  }, [initialAgendaId, token]);
 
   const handleAdd = () => setShowForm(true);
 
@@ -111,6 +124,7 @@ export function AgendaScreen({ onBack, token }: AgendaScreenProps) {
           inicio: newAgenda.inicio,
           fim: newAgenda.fim,
           obs: tarefaCriada.descricao || '',
+          dicas: tarefaCriada.dicas || null,
           prioridade: newAgenda.prioridade,
         },
       ]);
@@ -142,6 +156,7 @@ export function AgendaScreen({ onBack, token }: AgendaScreenProps) {
 
       const agendaAtualizada: AgendaItem = {
         id: agendaSelecionada.id,
+        dicas: agendaSelecionada.dicas,
         ...dados,
       };
 
@@ -224,6 +239,8 @@ export function AgendaScreen({ onBack, token }: AgendaScreenProps) {
   return (
     <ScreenBackground>
       <MenuBar onBack={onBack} title="Agenda" showAdd={true} onAdd={handleAdd} />
+      
+      <Text style={{ textAlign: 'center', marginBottom: 16, marginTop: 16, color: '#858383' }}>Lista de tarefas criadas</Text>
       <AgendaList
         agendas={agendas}
         onDetails={(agenda) => setAgendaSelecionada(agenda)}

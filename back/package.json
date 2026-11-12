@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "npx tsx watch src/app.ts",
     "postinstall": "npx prisma generate",
-    "build": "npx prisma generate && tsc"
+    "build": "npx prisma generate && tsc",
+    "start": "npx tsx src/app.ts"
   },
   "keywords": [],
   "author": "",
@@ -14,9 +15,11 @@
   "type": "module",
   "devDependencies": {
     "@types/express": "^5.0.6",
+    "@types/multer": "^2.3.0",
     "@types/node": "^25.4.0",
     "@types/node-cron": "^3.0.11",
     "@types/pg": "^8.18.0",
+    "@types/ws": "^8.18.2",
     "prisma": "^7.5.0",
     "tsx": "^4.21.0",
     "typescript": "^5.9.3"
@@ -32,12 +35,15 @@
     "bcrypt": "^6.0.0",
     "cors": "^2.8.6",
     "dotenv": "^17.3.1",
+    "expo-server-sdk": "^8.0.0",
     "express": "^5.2.1",
+    "groq-sdk": "^1.6.0",
     "jsonwebtoken": "^9.0.3",
     "multer": "^2.4.0",
     "node-cron": "^4.6.0",
     "nodemailer": "^10.0.9",
     "pg": "^8.20.0",
+    "ws": "^8.22.0",
     "zod": "^4.3.6"
   }
 }

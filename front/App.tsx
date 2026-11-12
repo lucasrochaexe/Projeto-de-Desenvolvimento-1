@@ -1,10 +1,18 @@
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useRef, useState } from 'react';
-import { Animated, Image, Text, View } from 'react-native';
+import { Animated, Easing, Image, Text, View } from 'react-native';
 import { styles } from './src/style';
 import { LoginScreen } from './src/screens/LoginScreen';
 import { Cadastrar } from './src/screens/Cadastrar';
+import { SobreDexter } from './src/screens/SobreDexter';
 import { MenuScreen } from './src/screens/MenuScreen';
+import { RecuperarSenha } from './src/screens/RecuperarSenha';
+import {
+  configurarToqueNaNotificacao,
+  obterExpoPushToken,
+} from './src/services/notifications';
+import { registrarPushToken } from './src/services/api';
+
 
 
 const apiUrl = process.env.EXPO_PUBLIC_API_URL || 'http://localhost:3000';
@@ -19,8 +27,26 @@ export default function App() {
   const [showSplash, setShowSplash] = useState(true);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [showRegister, setShowRegister] = useState(false);
+  const [showAbout, setShowAbout] = useState(false);
+  const [showRecoverPassword, setShowRecoverPassword] = useState(false);
+  const [tarefaNotificadaId, setTarefaNotificadaId] = useState<string | null>(null);
+  const rotacao = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
+    return configurarToqueNaNotificacao(setTarefaNotificadaId);
+  }, []);
+
+  useEffect(() => {
+    const animacaoOrbita = Animated.loop(
+      Animated.timing(rotacao, {
+        toValue: 1,
+        duration: 3000,
+        easing: Easing.linear,
+        useNativeDriver: true,
+      })
+    );
+    animacaoOrbita.start();
+
     Animated.timing(logoScale, {
       toValue: 0.9,
       duration: 2000,
@@ -28,35 +54,74 @@ export default function App() {
     }).start();
 
     const splashTimer = setTimeout(() => setShowSplash(false), 2000);
-    return () => clearTimeout(splashTimer);
-  }, [logoScale]);
+    return () => {
+      clearTimeout(splashTimer);
+      animacaoOrbita.stop();
+    };
+  }, [logoScale, rotacao]);
 
   if (!showSplash) {
     if (!isLoggedIn) {
-      if (showRegister) {
-        return <Cadastrar 
-        onCadastrar={() => setShowRegister(false)}
-        onCancelar={() => setShowRegister(false)} />;
+if (showRegister) {
+  return (
+    <Cadastrar
+      onCadastrar={() => {
+        setShowRegister(false);
+        setShowAbout(false);
+      }}
+      onCancelar={() => {
+        setShowRegister(false);
+        setShowAbout(false);
+      }}
+    />
+  );
+  }
+
+
+if (showAbout) {
+  return (
+    <SobreDexter
+      onCriarConta={() => setShowRegister(true)}
+      onVoltar={() => setShowAbout(false)}
+    />
+  );
+}
+
+if (showRecoverPassword) {
+  return (
+    <RecuperarSenha
+      onVoltar={() => setShowRecoverPassword(false)}
+    />
+  );
+}
+
+return (
+  <LoginScreen
+    onLogin={async (novoToken) => {
+      setToken(novoToken);
+      setIsLoggedIn(true);
+
+      try {
+        const expoPushToken = await obterExpoPushToken();
+        await registrarPushToken(novoToken, expoPushToken);
+      } catch (error) {
+        console.error('Erro ao registrar notificações push:', error);
       }
-
-      return (
-
-        <LoginScreen
-            onLogin={(novoToken) => {
-              setToken(novoToken);
-              setIsLoggedIn(true);
-            }}
-            onRegister={() => setShowRegister(true)}
-          /> 
-      );
+    }}
+    onRegister={() => setShowAbout(true)}
+    onRecoverPassword={() => setShowRecoverPassword(true)}
+  />
+);
     }
 
     return (
       <MenuScreen
         token={token}
+        tarefaNotificadaId={tarefaNotificadaId}
         onLogout={() => {
           setToken(null);
           setIsLoggedIn(false);
+          setTarefaNotificadaId(null);
         }}
       />
     );
@@ -68,10 +133,40 @@ export default function App() {
 
       <View style={styles.content}>
         <Animated.View
-          style={[styles.logoWrapper, { transform: [{ scale: logoScale }] }]}
+          style={[
+            styles.logoWrapper,
+            { transform: [{ scale: logoScale }] },
+          ]}
         >
-          <Image source={logoImage} style={styles.logo} resizeMode="contain" />
+          <View style={styles.logoContainer}>
+            <View style={styles.orbita} />
+
+            <Animated.View
+              style={[
+                styles.pontoOrbitaContainer,
+                {
+                  transform: [
+                    {
+                      rotate: rotacao.interpolate({
+                        inputRange: [0, 1],
+                        outputRange: ['0deg', '360deg'],
+                      }),
+                    },
+                  ],
+                },
+              ]}
+            >
+              <View style={styles.pontoOrbita} />
+            </Animated.View>
+
+            <Image
+              source={logoImage}
+              style={styles.logo}
+              resizeMode="contain"
+            />
+          </View>
         </Animated.View>
+
         <Text style={styles.title}>Dexter</Text>
       </View>
 
@@ -79,7 +174,3 @@ export default function App() {
     </View>
   );
 }
-
-
-
-

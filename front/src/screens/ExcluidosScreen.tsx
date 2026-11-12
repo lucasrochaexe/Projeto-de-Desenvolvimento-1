@@ -6,6 +6,7 @@ import { AgendaList } from '../utilidade/AgendaList';
 import { buscarTarefasExcluidas, restaurarTarefa } from '../services/api';
 import { AgendaDetalheScreen } from './AgendaDetalheScreen';
 import { ScreenBackground } from './ScreenBackground';
+import {Text} from 'react-native';
 
 type ExcluidosScreenProps = {
   onBack: () => void;
@@ -34,6 +35,7 @@ export function ExcluidosScreen({ onBack, token }: ExcluidosScreenProps) {
           ? new Date(tarefa.prazoFim).toLocaleDateString('pt-BR')
           : '',
         obs: tarefa.descricao || '',
+        dicas: tarefa.dicas || null,
         prioridade: tarefa.prioridade === 'ALTA'
           ? 'urgente'
           : tarefa.prioridade === 'MEDIA'
@@ -56,8 +58,12 @@ export function ExcluidosScreen({ onBack, token }: ExcluidosScreenProps) {
 
     try {
       await restaurarTarefa(token, agendaSelecionada.id);
+      setAgendas((agendasAtuais) =>
+        agendasAtuais.filter(
+          (agenda) => agenda.id !== agendaSelecionada.id
+        )
+      );
       setAgendaSelecionada(null);
-      await carregarAgendas();
       Alert.alert('Sucesso', 'Agenda restaurada.');
     } catch {
       Alert.alert('Erro', 'Não foi possível restaurar a agenda.');
@@ -79,8 +85,11 @@ export function ExcluidosScreen({ onBack, token }: ExcluidosScreenProps) {
   return (
     <ScreenBackground>
       <MenuBar onBack={onBack} title="Itens Excluídos" />
+      <Text style={{ textAlign: 'center', marginBottom: 16, marginTop: 16, marginRight: 16, marginLeft: 16, color: '#858383', width: '90%' }}>Lista de tarefas excluídas - permanentemente após 7 dias</Text>
       <AgendaList
         agendas={agendas}
+        compact
+        status="excluidos"
         onDetails={(agenda) => setAgendaSelecionada(agenda)}
       />
     </ScreenBackground>

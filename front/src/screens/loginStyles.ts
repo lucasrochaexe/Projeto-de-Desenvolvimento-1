@@ -5,21 +5,62 @@ export const loginStyles = StyleSheet.create({
     flex: 1,
     backgroundColor: '#383838',
   },
+  container2: {
+    flex: 1,
+    backgroundColor: '#383838',
+    justifyContent: 'center',
+  },
   background: {
     ...StyleSheet.absoluteFill,
     height: undefined,
     width: undefined,
   },
   content: {
-    flex: 1,
     justifyContent: 'center',
     paddingHorizontal: 32,
+  },
+  formScrollContent: {
+    flexGrow: 1,
+    justifyContent: 'center',
+    paddingVertical: 24,
   },
   logo: {
     alignSelf: 'center',
     height: 120,
-    marginBottom: 18,
     width: 190,
+  },
+  logoContainer: {
+    alignItems: 'center',
+    alignSelf: 'center',
+    height: 150,
+    justifyContent: 'center',
+    marginBottom: 18,
+    position: 'relative',
+    width: 210,
+  },
+  loginLogoContainer: {
+    marginTop: 80,
+  },
+  orbita: {
+    borderColor: '#D5A23A',
+    borderRadius: 68,
+    borderWidth: 2,
+    height: 136,
+    position: 'absolute',
+    width: 136,
+  },
+  pontoOrbitaContainer: {
+    alignItems: 'center',
+    height: 136,
+    justifyContent: 'flex-start',
+    position: 'absolute',
+    width: 136,
+  },
+  pontoOrbita: {
+    backgroundColor: '#D5A23A',
+    borderRadius: 6,
+    height: 12,
+    width: 12,
   },
   heading: {
     color: '#FFFFFF',
@@ -69,10 +110,24 @@ export const loginStyles = StyleSheet.create({
     fontWeight: '700',
   },
   rememberRow: {
-    alignItems: 'center',
-    flexDirection: 'row',
+    alignItems: 'flex-start',
+    flexDirection: 'column',
+    justifyContent: 'space-between',
     marginBottom: 8,
     minHeight: 40,
+  },
+  rememberOption: {
+    alignItems: 'center',
+    flexDirection: 'row',
+  },
+  forgotButton: {
+    paddingVertical: 8,
+  },
+  forgotText: {
+    color: '#8A651C',
+    fontSize: 13,
+    fontWeight: '700',
+    marginTop: 9,
   },
   checkbox: {
     alignItems: 'center',
@@ -125,5 +180,68 @@ export const loginStyles = StyleSheet.create({
     color: '#FFFFFF',
     fontSize: 16,
     fontWeight: '600',
+  },
+    aboutCard: {
+    backgroundColor: '#F8F8F8',
+    borderRadius: 18,
+    flex: 1,
+    marginHorizontal: 24,
+    marginVertical: 50,
+    overflow: 'hidden',
+    paddingHorizontal: 22,
+    paddingTop: 24,
+  },
+
+  aboutScrollContent: {
+    paddingBottom: 18,
+  },
+
+  aboutTitle: {
+    color: '#3A3A3A',
+    fontSize: 27,
+    fontWeight: '700',
+    marginBottom: 22,
+    textAlign: 'center',
+  },
+
+  aboutSectionTitle: {
+    color: '#3A3A3A',
+    fontSize: 20,
+    fontWeight: '700',
+    marginBottom: 10,
+    marginTop: 18,
+  },
+
+  aboutText: {
+    color: '#555555',
+    fontSize: 16,
+    lineHeight: 25,
+    marginBottom: 12,
+  },
+  footerText: {
+    color: '#FFFFFF',
+    fontSize: 14,
+    textAlign: 'center',
+    marginTop: 20,
+  },
+  title: {
+    color: '#FFFFFF',
+    fontSize: 24,
+    fontWeight: '700',
+    marginBottom: 20,
+    textAlign: 'center',
+  },
+  button: {
+    backgroundColor: '#D5A23A',
+    borderRadius: 10,
+    height: 50,
+    justifyContent: 'center',
+    marginTop: 20,
+  },
+  buttonText: {
+    color: '#2B2520',
+    fontSize: 16,
+    fontWeight: '700',
+    textAlign: 'center',
   },
 });
