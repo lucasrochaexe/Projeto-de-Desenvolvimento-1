@@ -10,6 +10,9 @@ import { OuvirScreen } from './OuvirScreen';
 import { ScreenBackground } from './ScreenBackground';
 import { screenStyles } from './screenStyles';
 import { buscarNotificacoes } from '../services/api';
+import { useWindowDimensions } from 'react-native';
+
+
 
 const menuItems = [
   {
@@ -50,6 +53,11 @@ type MenuScreenProps = {
 };
 
 export function MenuScreen({ token, tarefaNotificadaId, onLogout }: MenuScreenProps) {
+  /* implementa ajuste de tamanho de fonte e espaçamento para telas menores */
+  const { height } = useWindowDimensions();
+  const compacto = height < 750;
+
+
   const [selectedScreen, setSelectedScreen] = useState('');
   const [selectedAgendaId, setSelectedAgendaId] = useState<string | null>(null);
   const [notificationCount, setNotificationCount] = useState(0);
@@ -112,7 +120,11 @@ export function MenuScreen({ token, tarefaNotificadaId, onLogout }: MenuScreenPr
         <TouchableOpacity
           key={item.nome}
           onPress={() => setSelectedScreen(item.nome)}
-          style={screenStyles.menuItem}
+          /* Ajusta espaçamento em telas menores */
+          style={[
+          screenStyles.menuItem,
+          compacto && { padding: 12, marginBottom: 6 },
+          ]}
         >
           <Text style={screenStyles.menuItemText}>{item.nome}</Text>
 
@@ -132,8 +144,16 @@ export function MenuScreen({ token, tarefaNotificadaId, onLogout }: MenuScreenPr
           </View>
         </TouchableOpacity>
       ))}
-
-      <TouchableOpacity onPress={onLogout} style={[screenStyles.menuItem, { marginTop: 35, backgroundColor: '#D5A23A' }]}>
+      {/* Ajusta espaçamento em telas menores */}
+      <TouchableOpacity onPress={onLogout} style={[
+        screenStyles.menuItem,
+        {
+          padding: compacto ? 12 : 18,
+          marginBottom: compacto ? 6 : 12,
+          marginTop: compacto ? 12 : 35,
+          backgroundColor: '#D5A23A',
+        },
+      ]}>
         <Text style={screenStyles.menuItemText}>Sair</Text>
       </TouchableOpacity>
     </ScreenBackground>
