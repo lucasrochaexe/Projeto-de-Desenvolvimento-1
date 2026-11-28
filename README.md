@@ -45,7 +45,8 @@ A documentação técnica do sistema baseia-se nas normativas da **UML 2.5**, ma
   - **Usuário (Gestor/Secretário):** Interage com o app via voz/texto, movimenta o Kanban e recebe as notificações de prazo e dicas da IA.
 - **Sistemas Externos (Atores Secundários):**
   - **Serviço de Transcrição e Agente IA:** Processam o áudio, interpretam comandos de linguagem natural e devolvem os parâmetros.
-- Todos os detalhamentos estruturais, log de arquitetura, atas de validação e diagramas (`.png`) estão localizados na pasta `docs/` do repositório.
+- Todos os detalhamentos estruturais, logs de arquitetura, atas de validação e diagramas estão localizados na pasta `docs/` do repositório.
+- O [diagrama entidade-relacionamento](docs/diagrama_er.md) documenta as entidades, os campos e os relacionamentos conforme o schema Prisma.
 
 ---
 
@@ -97,7 +98,8 @@ Projeto-de-Desenvolvimento-1/
 │   ├── atas/
 │   ├── casos_de_uso.md
 │   ├── diagrama_casos_uso.png
-|   ├── requisitos_e_backlog.md
+│   ├── diagrama_er.md
+│   ├── requisitos_e_backlog.md
 │   └── stack_tecnologico_e_arquitetura.md
 └── README.md                   # Documentação principal do projeto
 ```
