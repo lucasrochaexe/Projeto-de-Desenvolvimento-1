@@ -6,7 +6,8 @@ Este documento mapeia as tecnologias, bibliotecas e serviços externos integrado
 * **ElevenLabs:** Utilizada como o agente conversacional principal. Responsável por dar voz ao assistente e atuar como gerador inteligente de tarefas a partir das interações do usuário.
 * **Groq:** Implementado como serviço transcritor (Speech-to-Text). Escolhido por ser leve, rápido e possuir melhor custo-benefício para converter os comandos de áudio do usuário em texto para processamento.
 
-## 2. Banco de Dados e Hospedagem (Deploy)
+## 2. Aplicação, Banco de Dados e Hospedagem (Deploy)
+* **Front-end (Expo):** Aplicativo mobile desenvolvido com React Native e TypeScript. Durante o desenvolvimento, o servidor do Expo disponibiliza o aplicativo para execução no Expo Go por QR Code.
 * **Banco de Dados (Neon):** O sistema utiliza o PostgreSQL serverless hospedado no **Neon**. 
 * **Back-end (Render):** A API (Node.js/FastAPI) está hospedada no serviço **Render**. 
   * *Nota de Arquitetura:* Devido ao comportamento *serverless* da camada gratuita do Render (que "dorme" por inatividade), o Front-end foi configurado para enviar requisições de *keep-alive* para mitigar atrasos de primeira resposta (Timeout).

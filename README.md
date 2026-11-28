@@ -2,7 +2,7 @@
 
 # 🤖 Dexter — Assistente Pessoal Inteligente com IA
 
-**Gerenciamento inteligente de rotinas e tarefas por comando de voz, texto e quadro Kanban.**
+**Gerenciamento inteligente de rotinas e tarefas por comando de voz, texto e acompanhamento por status.**
 
 [![React Native](https://img.shields.io/badge/React_Native-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://reactnative.dev/)
 [![Node.js](https://img.shields.io/badge/Node.js-43853D?style=for-the-badge&logo=node.js&logoColor=white)](https://nodejs.org/)
@@ -18,7 +18,7 @@
 
 ## 📖 Visão Geral
 
-O **Dexter** é uma aplicação mobile assistiva voltada à produtividade e administração pessoal. Através de **Transcrição de Áudio de alta velocidade** e **Agentes de Linguagem Natural**, o sistema atua como um copiloto diário: o usuário pode enviar um comando de voz ou digitar para cadastrar suas tarefas, organizar seu fluxo de trabalho em um quadro **Kanban** interativo e receber um retorno imediato com dicas práticas geradas por Inteligência Artificial.
+O **Dexter** é uma aplicação mobile assistiva voltada à produtividade e administração pessoal. Através de **Transcrição de Áudio de alta velocidade** e **Agentes de Linguagem Natural**, o sistema atua como um copiloto diário: o usuário pode enviar um comando de voz ou digitar para cadastrar suas tarefas, acompanhá-las por status e receber dicas práticas geradas por Inteligência Artificial.
 
 ---
 
@@ -29,10 +29,9 @@ O **Dexter** é uma aplicação mobile assistiva voltada à produtividade e admi
 - Recuperação de senha automatizada utilizando serviço SMTP de e-mails em tempo real.
 - Registro contínuo de exceções e monitoramento de falhas do cliente e servidor em banco de dados.
 
-### 📋 Gestão Inteligente de Tarefas (Kanban & IA)
+### 📋 Gestão Inteligente de Tarefas (IA)
 - **Entrada por Voz ou Texto:** O usuário envia um áudio; o sistema transcreve automaticamente o conteúdo de forma otimizada e o agente estrutura a tarefa.
 - **Retorno e Dicas via IA:** O agente analisa o contexto e retorna respostas em formato JSON com dicas práticas e acionáveis para auxiliar na conclusão.
-- **Quadro Kanban Interativo:** Organização visual das tarefas por status (*A Fazer*, *Em Andamento*, *Concluído*), com recursos automatizados de "Soft Delete" (arquivamento em lixeira com limpeza automática).
 - **Sistema de Alertas (Push Notifications):** Motor de notificações preventivas categorizado por níveis de urgência em relação ao prazo final da tarefa.
 
 ---
@@ -42,11 +41,13 @@ O **Dexter** é uma aplicação mobile assistiva voltada à produtividade e admi
 A documentação técnica do sistema baseia-se nas normativas da **UML 2.5**, mapeando regras de negócio e interações do software:
 
 - **Atores Principais:**
-  - **Usuário (Gestor/Secretário):** Interage com o app via voz/texto, movimenta o Kanban e recebe as notificações de prazo e dicas da IA.
+  - **Usuário (Gestor/Secretário):** Interage com o app via voz/texto, acompanha o status das tarefas e recebe notificações de prazo e dicas da IA.
 - **Sistemas Externos (Atores Secundários):**
   - **Serviço de Transcrição e Agente IA:** Processam o áudio, interpretam comandos de linguagem natural e devolvem os parâmetros.
 - Todos os detalhamentos estruturais, logs de arquitetura, atas de validação e diagramas estão localizados na pasta `docs/` do repositório.
 - O [diagrama entidade-relacionamento](docs/diagrama_er.md) documenta as entidades, os campos e os relacionamentos conforme o schema Prisma.
+- A [identidade visual](docs/identidade_visual.md) registra a paleta de cores do aplicativo.
+- A documentação de [motivação e propósito](docs/motivacao_e_proposito.md), [Estado da Arte](docs/estado_da_arte.md), [jornada do usuário](docs/jornada_do_usuario.md) e [diferencial do projeto](docs/diferencial_do_projeto.md) apresenta o contexto e os fluxos do Dexter.
 
 ---
 
@@ -55,7 +56,7 @@ A documentação técnica do sistema baseia-se nas normativas da **UML 2.5**, ma
 | Camada | Tecnologias Utilizadas |
 | :--- | :--- |
 | **Front-end (Mobile)** | React Native, Expo (v58), JavaScript / TypeScript |
-| **Back-end** | Node.js, TypeScript, REST API, Prisma ORM, Logger Pino |
+| **Back-end** | Node.js, TypeScript, REST API, Prisma ORM, Pino (logs estruturados e gerenciamento de erros) |
 | **Banco de Dados** | Neon Postgres (Serverless PostgreSQL) |
 | **Inteligência Artificial** | **ElevenLabs** (Agente de Conversa e Geração), **Groq** (Transcrição Rápida Whisper-large-v3) |
 | **Infraestrutura / Cloud**| **Render** (Hospedagem da API), **Brevo** (Serviço SMTP de E-mails) |
@@ -99,6 +100,11 @@ Projeto-de-Desenvolvimento-1/
 │   ├── casos_de_uso.md
 │   ├── diagrama_casos_uso.png
 │   ├── diagrama_er.md
+│   ├── diferencial_do_projeto.md
+│   ├── estado_da_arte.md
+│   ├── identidade_visual.md
+│   ├── jornada_do_usuario.md
+│   ├── motivacao_e_proposito.md
 │   ├── requisitos_e_backlog.md
 │   └── stack_tecnologico_e_arquitetura.md
 └── README.md                   # Documentação principal do projeto
@@ -113,7 +119,7 @@ Projeto-de-Desenvolvimento-1/
 
 [x] Implementação do fluxo de áudio, transcrição via Groq e geração de tarefas via ElevenLabs.
 
-[x] Construção de interface mobile com Kanban, autenticação criptografada via Token e notificações.
+[x] Construção de interface mobile para gestão de tarefas por status, autenticação via token e notificações.
 
 [x] Hospedagem escalável da API (Render) integrada com envio de e-mails em tempo real (Brevo).
 
