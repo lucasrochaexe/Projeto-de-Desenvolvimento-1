@@ -11,7 +11,7 @@ Documentação das regras lógicas aplicadas ao fluxo de tarefas, segurança do 
 ## 2. Fluxo de Conclusão, Arquivamento e Lixeira
 * **Fim da Tarefa (Botão Concluído):** O fluxo principal de encerramento exige que o usuário clique em "Concluído".
 * **Pop-up de Decisão:** Ao concluir, o sistema abre um pop-up obrigatório questionando se o usuário deseja **Arquivar** ou **Excluir** a tarefa. (Os botões individuais soltos foram removidos para evitar confusão semântica).
-* **Soft Delete (30 dias):** O sistema não possui exclusão imediata. Tarefas arquivadas ou excluídas não geram notificações e permanecem no banco de dados por 30 dias.
+* **Soft Delete (7 dias):** O sistema não possui exclusão imediata. Tarefas arquivadas ou excluídas não geram notificações e permanecem no banco de dados por 7 dias.
 * **Cron Job de Limpeza:** Uma rotina automática no Back-end roda diariamente às 08:00h para limpar permanentemente arquivos excluídos há mais de 7 dias e atualizar os status de tarefas vencidas.
 
 ## 3. Sistema de Notificações Push (Alertas de Prazo)

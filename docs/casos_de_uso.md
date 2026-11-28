@@ -2,8 +2,9 @@
 
 Esta seção documenta as interações mapeadas entre os atores e as funcionalidades do Sistema Dexter.
 
+> **Nota de escopo:** `Acompanhar limite do plano` e `Atualizar plano`, que ainda aparecem na imagem abaixo, são funcionalidades futuras e não fazem parte do escopo atual.
+
 ![Diagrama de Casos de Uso](./diagrama_casos_uso.png)
-*(Certifique-se de que o caminho da imagem aponta para onde você salvou o PNG)*
 
 ## 1. Atores
 
@@ -21,10 +22,6 @@ Esta seção documenta as interações mapeadas entre os atores e as funcionalid
 * **Solicitar dica de execução:** O usuário pede à IA sugestões de como realizar uma tarefa complexa.
   * **<<include>> (Obrigatoriedade):** Antes de gerar a dica, o sistema executa a rotina **Verificar limite de dicas diárias** para garantir que o plano do usuário permite a ação.
 
-### Fluxo de Monetização (SaaS)
-* **Acompanhar limite do plano:** O usuário visualiza o consumo de suas cotas diárias de tarefas e dicas.
-  * **<<extend>> (Variação):** Durante o acompanhamento, o usuário pode, opcionalmente, acionar o fluxo **Atualizar plano** para obter mais limite.
-
 ### Fluxos de Gestão Manual (CRUD)
 Ações de rotina que o usuário pode executar diretamente na interface sem a intervenção da IA:
 * **Gerenciar conta:** Autenticação e configurações de perfil.
@@ -32,3 +29,13 @@ Ações de rotina que o usuário pode executar diretamente na interface sem a in
 * **Visualizar detalhes da tarefa:** Consulta de prazos, descrições e status.
 * **Editar tarefa / Excluir tarefa:** Modificação ou remoção de compromissos da agenda.
 * **Alterar status da tarefa:** Movimentação da tarefa (ex: de "Pendente" para "Concluída").
+
+## 3. Funcionalidades futuras
+
+Os casos abaixo representam evoluções previstas e não devem ser apresentados
+como funcionalidades disponíveis no escopo atual:
+
+* **Acompanhar limite do plano:** permitir que o usuário consulte o consumo de
+  cotas de tarefas e dicas.
+* **Atualizar plano:** permitir a mudança de plano para obter limites
+  diferentes.

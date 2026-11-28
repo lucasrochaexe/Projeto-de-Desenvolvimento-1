@@ -21,3 +21,8 @@ Histórico de problemas técnicos de alta severidade encontrados durante o desen
 * **Sintoma:** Impossibilidade de devolver uma tarefa para a tela principal (Agenda).
 * **Causa:** Havia dois botões "restaurar" duplicados no CRUD que causavam conflito de estado.
 * **Solução:** Otimização da tela de detalhes da tarefa, centralizando a lógica em um botão único.
+
+### 5. Travamento do Back-end durante o processamento de áudio
+* **Sintoma:** O sistema parava de responder durante a execução do back-end.
+* **Causa:** O botão de envio de áudio continuava disponível enquanto a IA processava uma solicitação. Se o usuário enviasse outra nesse intervalo, o back-end travava.
+* **Solução:** Desabilitar o botão após o envio e mantê-lo bloqueado até a IA retornar a resposta.
