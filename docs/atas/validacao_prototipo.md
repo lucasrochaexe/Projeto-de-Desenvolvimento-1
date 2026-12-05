@@ -2,7 +2,7 @@
 
 * **Perfil do Entrevistado:** Gestor
 * **Objetivo:** Validação do fluxo principal e usabilidade do protótipo inicial
-* **Gravação Original:** [Acessar áudio completo no Google Drive](https://drive.google.com/file/d/1hlQlrrcUrSOpCZ6lDNVLJ1bT6TM6yXRA/view?usp=drive_link)
+* **Gravação Original:** [Acessar áudio completo no Google Drive](https://drive.google.com/file/d/1hlQlrrcUrSOpCZ6lDNVLJ1bT6TM6yXRA/view?usp=sharing)
 
 ---
 
