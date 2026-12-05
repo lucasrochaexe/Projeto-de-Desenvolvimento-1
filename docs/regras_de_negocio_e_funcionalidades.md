@@ -8,9 +8,9 @@ Documentação das regras lógicas aplicadas ao fluxo de tarefas, segurança do 
 * **Manter Logado:** Implementada a funcionalidade para salvar o token em armazenamento seguro do dispositivo, eliminando a necessidade de login a cada abertura do app.
 * **Auto-Logout:** Caso a API invalide o token ou retorne erro de autenticação, o aplicativo executa o *logout* automático.
 
-## 2. Fluxo de Conclusão, Arquivamento e Lixeira
-* **Fim da Tarefa (Botão Concluído):** O fluxo principal de encerramento exige que o usuário clique em "Concluído".
-* **Pop-up de Decisão:** Ao concluir, o sistema abre um pop-up obrigatório questionando se o usuário deseja **Arquivar** ou **Excluir** a tarefa. (Os botões individuais soltos foram removidos para evitar confusão semântica).
+## 2. Fluxo de Finalização da tarefa
+* **Ações da tarefa:** A interface oferece as opções **Alterar**, **Arquivar** e **Excluir**, cada uma acompanhada de um ícone para facilitar sua identificação.
+* **Confirmação:** As ações **Arquivar** e **Excluir** solicitam confirmação antes de serem executadas. Ao excluir, o pop-up pergunta: *"Tem certeza que deseja excluir a tarefa?"*. A opção **Alterar** permite editar a tarefa sem abrir esse pop-up.
 * **Soft Delete (7 dias):** O sistema não possui exclusão imediata. Tarefas arquivadas ou excluídas não geram notificações e permanecem no banco de dados por 7 dias.
 * **Cron Job de Limpeza:** Uma rotina automática no Back-end roda diariamente às 08:00h para limpar permanentemente arquivos excluídos há mais de 7 dias e atualizar os status de tarefas vencidas.
 

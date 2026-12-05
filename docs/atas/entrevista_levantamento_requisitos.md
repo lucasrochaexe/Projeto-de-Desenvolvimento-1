@@ -1,7 +1,7 @@
 # 🎙️ Registro de Entrevista: Levantamento de Requisitos
 
 * **Perfil do Entrevistado:** Gestor de Operações / Logística (Liderança de 47 colaboradores)
-* **Gravação Original:** [Acessar áudio completo no Google Drive](https://drive.google.com/file/d/1vYxFlJu2OFoWTXBiJXbihLYxL4jm_2MK/view?usp=drive_link)
+* **Gravação Original:** [Acessar áudio completo no Google Drive](https://drive.google.com/file/d/1vYxFlJu2OFoWTXBiJXbihLYxL4jm_2MK/view?usp=sharing)
 
 ---
 
