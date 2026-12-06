@@ -98,6 +98,20 @@ Este documento consolida as Histórias de Usuário, Personas, Critérios de Acei
 
 ---
 
+### US06 — Cadastro de Conta e Confirmação de E-mail
+**Ator Principal:** Novo usuário
+**Status:** Completo
+
+**História de Usuário:** *"Como pessoa que ainda não possui uma conta, quero me cadastrar com um endereço de e-mail válido e confirmar esse endereço por um link enviado por e-mail, para ter uma conta própria no aplicativo."*
+
+**Critérios de Aceite (Acceptance Criteria):**
+* **CA 1 (Cadastro aberto):** Qualquer pessoa deve poder iniciar o cadastro sem precisar de convite ou autorização prévia.
+* **CA 2 (E-mail válido e acessível):** O cadastro deve solicitar um endereço de e-mail válido ao qual a pessoa tenha acesso.
+* **CA 3 (Envio do link de confirmação):** Após o cadastro, o sistema deve enviar uma mensagem para o endereço informado com um link para confirmar o e-mail.
+* **CA 4 (Confirmação do endereço):** Ao acessar o link recebido, o sistema deve confirmar que o endereço de e-mail pertence ao usuário.
+
+---
+
 ## 📊 3. Métricas do Backlog e Roadmap Futuro
 
 Do total de **36 itens de trabalho** planejados no Miro ao longo do semestre:
